@@ -1,0 +1,46 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build-and-test:
+    name: Build & Test (iOS ${{ matrix.ios }})
+    runs-on: macos-15
+    strategy:
+      fail-fast: false
+      matrix:
+        ios: ["16.4", "17.5", "18.2"]
+        include:
+          - ios: "16.4"
+            xcode: "15.2"
+            device: "iPhone 14"
+          - ios: "17.5"
+            xcode: "15.4"
+            device: "iPhone 15"
+          - ios: "18.2"
+            xcode: "16.2"
+            device: "iPhone 16"
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Select Xcode
+        run: sudo xcode-select -s "/Applications/Xcode_${{ matrix.xcode }}.app/Contents/Developer"
+
+      - name: Build SwiftScanKit
+        run: |
+          xcodebuild build \
+            -scheme SwiftScanKit \
+            -destination "platform=iOS Simulator,name=${{ matrix.device }},OS=${{ matrix.ios }}"
+
+      - name: Run Unit Tests
+        run: |
+          xcodebuild test \
+            -scheme SwiftScanKit \
+            -destination "platform=iOS Simulator,name=${{ matrix.device }},OS=${{ matrix.ios }}" \
+            -enableCodeCoverage YES
