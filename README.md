@@ -1,5 +1,10 @@
 # SwiftScanKit
 
+[![CI](https://github.com/amoltdhage/SwiftScanKit/actions/workflows/ci.yml/badge.svg)](https://github.com/amoltdhage/SwiftScanKit/actions/workflows/ci.yml)
+![Swift 5.9+](https://img.shields.io/badge/Swift-5.9%2B-orange.svg)
+![iOS 16.0+](https://img.shields.io/badge/iOS-16.0%2B-blue.svg)
+![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)
+
 An async/await-first, SwiftUI-native scanning toolkit for iOS. Built entirely on Apple system frameworks (VisionKit, Vision, AVFoundation, SwiftUI, and Contacts) with zero third-party dependencies and zero network calls.
 
 ---
@@ -231,7 +236,7 @@ See [`docs/AAMVA_Notes.md`](docs/AAMVA_Notes.md) for the list of parsed AAMVA el
 
 ## Demo app
 
-The [`Demo/SwiftScanKitDemo`](Demo/SwiftScanKitDemo) directory contains standalone SwiftUI screens for every module, including a pre-permission explainer screen you can copy into your own onboarding flow.
+Open [`Demo/SwiftScanKitDemo/SwiftScanKitDemo.xcodeproj`](Demo/SwiftScanKitDemo/SwiftScanKitDemo.xcodeproj) in Xcode, select a physical iPhone (for live camera features) or an iOS Simulator, and press `⌘R`. It includes standalone SwiftUI screens for every module, plus a pre-permission explainer pattern you can copy into your own onboarding flow.
 
 ---
 

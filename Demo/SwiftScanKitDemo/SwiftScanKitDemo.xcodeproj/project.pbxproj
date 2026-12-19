@@ -1,0 +1,284 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		AA0000000000000000000101 /* DemoApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000201 /* DemoApp.swift */; };
+		AA0000000000000000000102 /* BarcodeDemoScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000202 /* BarcodeDemoScreen.swift */; };
+		AA0000000000000000000103 /* CardAndCoreDemoScreens.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000203 /* CardAndCoreDemoScreens.swift */; };
+		AA0000000000000000000104 /* DocumentScannerDemoScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000204 /* DocumentScannerDemoScreen.swift */; };
+		AA0000000000000000000105 /* FacePoseDemoScreens.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000205 /* FacePoseDemoScreens.swift */; };
+		AA0000000000000000000106 /* TextRecognitionDemoScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000206 /* TextRecognitionDemoScreen.swift */; };
+		AA0000000000000000000107 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000207 /* Assets.xcassets */; };
+		AA0000000000000000000108 /* SwiftScanKit in Frameworks */ = {isa = PBXBuildFile; productRef = AA0000000000000000000601 /* SwiftScanKit */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		AA0000000000000000000200 /* SwiftScanKitDemo.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = SwiftScanKitDemo.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		AA0000000000000000000201 /* DemoApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DemoApp.swift; sourceTree = "<group>"; };
+		AA0000000000000000000202 /* BarcodeDemoScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BarcodeDemoScreen.swift; sourceTree = "<group>"; };
+		AA0000000000000000000203 /* CardAndCoreDemoScreens.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CardAndCoreDemoScreens.swift; sourceTree = "<group>"; };
+		AA0000000000000000000204 /* DocumentScannerDemoScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DocumentScannerDemoScreen.swift; sourceTree = "<group>"; };
+		AA0000000000000000000205 /* FacePoseDemoScreens.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FacePoseDemoScreens.swift; sourceTree = "<group>"; };
+		AA0000000000000000000206 /* TextRecognitionDemoScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TextRecognitionDemoScreen.swift; sourceTree = "<group>"; };
+		AA0000000000000000000207 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		AA0000000000000000000208 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		AA0000000000000000000301 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AA0000000000000000000108 /* SwiftScanKit in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		AA0000000000000000000400 = {
+			isa = PBXGroup;
+			children = (
+				AA0000000000000000000201 /* DemoApp.swift */,
+				AA0000000000000000000401 /* Screens */,
+				AA0000000000000000000207 /* Assets.xcassets */,
+				AA0000000000000000000208 /* Info.plist */,
+				AA0000000000000000000402 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		AA0000000000000000000401 /* Screens */ = {
+			isa = PBXGroup;
+			children = (
+				AA0000000000000000000202 /* BarcodeDemoScreen.swift */,
+				AA0000000000000000000203 /* CardAndCoreDemoScreens.swift */,
+				AA0000000000000000000204 /* DocumentScannerDemoScreen.swift */,
+				AA0000000000000000000205 /* FacePoseDemoScreens.swift */,
+				AA0000000000000000000206 /* TextRecognitionDemoScreen.swift */,
+			);
+			path = Screens;
+			sourceTree = "<group>";
+		};
+		AA0000000000000000000402 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				AA0000000000000000000200 /* SwiftScanKitDemo.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		AA0000000000000000000500 /* SwiftScanKitDemo */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = AA0000000000000000000702 /* Build configuration list for PBXNativeTarget "SwiftScanKitDemo" */;
+			buildPhases = (
+				AA0000000000000000000302 /* Sources */,
+				AA0000000000000000000301 /* Frameworks */,
+				AA0000000000000000000303 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = SwiftScanKitDemo;
+			packageProductDependencies = (
+				AA0000000000000000000601 /* SwiftScanKit */,
+			);
+			productName = SwiftScanKitDemo;
+			productReference = AA0000000000000000000200 /* SwiftScanKitDemo.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		AA0000000000000000000800 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1540;
+				LastUpgradeCheck = 1540;
+			};
+			buildConfigurationList = AA0000000000000000000701 /* Build configuration list for PBXProject "SwiftScanKitDemo" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = AA0000000000000000000400;
+			packageReferences = (
+				AA0000000000000000000600 /* XCLocalSwiftPackageReference "../.." */,
+			);
+			productRefGroup = AA0000000000000000000402 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				AA0000000000000000000500 /* SwiftScanKitDemo */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		AA0000000000000000000303 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AA0000000000000000000107 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		AA0000000000000000000302 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AA0000000000000000000101 /* DemoApp.swift in Sources */,
+				AA0000000000000000000102 /* BarcodeDemoScreen.swift in Sources */,
+				AA0000000000000000000103 /* CardAndCoreDemoScreens.swift in Sources */,
+				AA0000000000000000000104 /* DocumentScannerDemoScreen.swift in Sources */,
+				AA0000000000000000000105 /* FacePoseDemoScreens.swift in Sources */,
+				AA0000000000000000000106 /* TextRecognitionDemoScreen.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		AA0000000000000000000901 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		AA0000000000000000000902 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_VERSION = 5.0;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		AA0000000000000000000903 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				INFOPLIST_FILE = Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.swiftscankit.demo;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		AA0000000000000000000904 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				INFOPLIST_FILE = Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.swiftscankit.demo;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		AA0000000000000000000701 /* Build configuration list for PBXProject "SwiftScanKitDemo" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				AA0000000000000000000901 /* Debug */,
+				AA0000000000000000000902 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		AA0000000000000000000702 /* Build configuration list for PBXNativeTarget "SwiftScanKitDemo" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				AA0000000000000000000903 /* Debug */,
+				AA0000000000000000000904 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		AA0000000000000000000600 /* XCLocalSwiftPackageReference "../.." */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = ../..;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackagePackageProductDependency section */
+		AA0000000000000000000601 /* SwiftScanKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = AA0000000000000000000600 /* XCLocalSwiftPackageReference "../.." */;
+			productName = SwiftScanKit;
+		};
+/* End XCSwiftPackagePackageProductDependency section */
+	};
+	rootObject = AA0000000000000000000800 /* Project object */;
+}

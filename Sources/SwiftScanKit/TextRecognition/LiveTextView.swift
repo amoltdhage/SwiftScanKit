@@ -105,12 +105,16 @@ public struct LiveTextView: View {
                 Button {
                     isPaused.toggle()
                 } label: {
-                    Label(isPaused ? "Resume" : "Pause", systemImage: isPaused ? "play.fill" : "pause.fill")
-                        .font(.subheadline.weight(.semibold))
-                        .foregroundStyle(.white)
-                        .padding(.horizontal, 12)
-                        .padding(.vertical, 8)
-                        .background(.ultraThinMaterial, in: Capsule())
+                    Label {
+                        Text(isPaused ? "Resume" : "Pause", bundle: .module)
+                    } icon: {
+                        Image(systemName: isPaused ? "play.fill" : "pause.fill")
+                    }
+                    .font(.subheadline.weight(.semibold))
+                    .foregroundStyle(.white)
+                    .padding(.horizontal, 12)
+                    .padding(.vertical, 8)
+                    .background(.ultraThinMaterial, in: Capsule())
                 }
                 .accessibilityLabel(isPaused ? "Resume live text recognition" : "Pause live text recognition")
 
@@ -152,17 +156,19 @@ public struct LiveTextView: View {
             Image(systemName: "text.viewfinder")
                 .font(.system(size: 44))
                 .foregroundStyle(.secondary)
-            Text("Live Text Unavailable")
+            Text("Live Text Unavailable", bundle: .module)
                 .font(.headline)
             Text(error.localizedDescription)
                 .font(.subheadline)
                 .foregroundStyle(.secondary)
                 .multilineTextAlignment(.center)
             if case .permissionDenied = error {
-                Button("Open Settings") {
+                Button {
                     if let url = URL(string: UIApplication.openSettingsURLString) {
                         UIApplication.shared.open(url)
                     }
+                } label: {
+                    Text("Open Settings", bundle: .module)
                 }
                 .buttonStyle(.borderedProminent)
             }
@@ -177,17 +183,15 @@ public struct LiveTextView: View {
             try await session.start()
             hasTorch = await session.hasTorch
             let stream = await session.frames()
-            var lastProcessed = Date.distantPast
+            var throttle = FrameThrottle(interval: recognitionInterval)
 
             for await frame in stream {
                 if Task.isCancelled { break }
                 if isPaused { continue }
 
-                let now = Date()
-                guard now.timeIntervalSince(lastProcessed) >= recognitionInterval else {
+                guard throttle.shouldProcess() else {
                     continue
                 }
-                lastProcessed = now
 
                 if let recognized = try? await TextRecognizer.recognize(in: frame, config: config) {
                     latestResult = recognized

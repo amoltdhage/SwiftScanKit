@@ -5,6 +5,11 @@ xcuserdata/
 DerivedData/
 .swiftpm/
 *.xcodeproj
+!Demo/SwiftScanKitDemo/SwiftScanKitDemo.xcodeproj
+!Demo/SwiftScanKitDemo/SwiftScanKitDemo.xcodeproj/project.pbxproj
+!Demo/SwiftScanKitDemo/SwiftScanKitDemo.xcodeproj/xcshareddata
+!Demo/SwiftScanKitDemo/SwiftScanKitDemo.xcodeproj/xcshareddata/xcschemes
+!Demo/SwiftScanKitDemo/SwiftScanKitDemo.xcodeproj/xcshareddata/xcschemes/SwiftScanKitDemo.xcscheme
 *.xcworkspace
 !*.xcworkspace/contents.xcworkspacedata
 build/

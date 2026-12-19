@@ -20,7 +20,18 @@ struct FaceDemoScreen: View {
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
             } else {
-                ContentUnavailableView("Pick a photo", systemImage: "face.smiling", description: Text("Choose a photo to detect face boxes and landmarks."))
+                VStack(spacing: 10) {
+                    Image(systemName: "face.smiling")
+                        .font(.system(size: 40))
+                        .foregroundStyle(.secondary)
+                    Text("Pick a photo")
+                        .font(.headline)
+                    Text("Choose a photo to detect face boxes and landmarks.")
+                        .font(.subheadline)
+                        .foregroundStyle(.secondary)
+                        .multilineTextAlignment(.center)
+                }
+                .padding(.vertical, 32)
             }
 
             if let errorMessage {
@@ -66,7 +77,18 @@ struct BodyPoseDemoScreen: View {
                         .foregroundStyle(.secondary)
                 }
             } else {
-                ContentUnavailableView("Pick a photo", systemImage: "figure.walk", description: Text("Choose a photo to overlay 19-point body pose joints."))
+                VStack(spacing: 10) {
+                    Image(systemName: "figure.walk")
+                        .font(.system(size: 40))
+                        .foregroundStyle(.secondary)
+                    Text("Pick a photo")
+                        .font(.headline)
+                    Text("Choose a photo to overlay 19-point body pose joints.")
+                        .font(.subheadline)
+                        .foregroundStyle(.secondary)
+                        .multilineTextAlignment(.center)
+                }
+                .padding(.vertical, 32)
             }
 
             if let errorMessage {

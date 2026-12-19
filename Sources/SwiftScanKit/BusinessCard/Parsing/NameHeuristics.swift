@@ -49,11 +49,19 @@ enum NameHeuristics {
         excluding excludedIndices: Set<Int>,
         emailCompanyHints: [String]
     ) -> ExtractedIdentity {
-        let candidates = lines.enumerated().compactMap { index, line -> (index: Int, text: String)? in
-            guard !excludedIndices.contains(index) else { return nil }
+        var candidates: [(index: Int, text: String)] = []
+        var syntheticIndex = lines.count
+        for (index, line) in lines.enumerated() where !excludedIndices.contains(index) {
             let trimmed = line.trimmingCharacters(in: .whitespacesAndNewlines)
-            guard !trimmed.isEmpty, trimmed.count >= 2 else { return nil }
-            return (index, trimmed)
+            guard !trimmed.isEmpty, trimmed.count >= 2 else { continue }
+            if let splitParts = splitInlineIdentityLine(trimmed) {
+                for part in splitParts {
+                    candidates.append((syntheticIndex, part))
+                    syntheticIndex += 1
+                }
+            } else {
+                candidates.append((index, trimmed))
+            }
         }
 
         guard !candidates.isEmpty else {
@@ -134,6 +142,24 @@ enum NameHeuristics {
     }
 
     // MARK: - Scoring Helpers
+
+    /// Splits `"Name | Title"` or `"Name — Title"` into separate candidate segments when one segment looks like a title or company.
+    private static func splitInlineIdentityLine(_ line: String) -> [String]? {
+        let separators = [" | ", " — ", " – ", " • ", " - "]
+        for separator in separators where line.contains(separator) {
+            let parts = line.components(separatedBy: separator)
+                .map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }
+                .filter { $0.count >= 2 }
+            guard parts.count == 2 else { continue }
+            let hasTitleOrCompany = parts.contains { part in
+                titleScore(part) >= 0.55 || companyScore(part, lineIndex: 0, totalLines: 3, domainHints: []) >= 0.55
+            }
+            if hasTitleOrCompany {
+                return parts
+            }
+        }
+        return nil
+    }
 
     private static func tokens(in text: String) -> [String] {
         // Keep hyphenated titles like "co-founder" intact before splitting non-alphanumerics

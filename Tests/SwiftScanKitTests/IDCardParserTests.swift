@@ -262,6 +262,25 @@ final class IDCardParserTests: XCTestCase {
         XCTAssertEqual(aadhaar.sex, "F")
     }
 
+    func testIndiaVoterIDProfile() throws {
+        let epicText = """
+        ELECTION COMMISSION OF INDIA
+        ELECTOR PHOTO IDENTITY CARD
+        ABC1234567
+        Name: VIKAS DESHMUKH
+        DOB: 09/11/1990
+        MALE
+        """
+        let card = try IDCardParser.parse(text: epicText, profile: .india)
+        XCTAssertEqual(card.documentType, .nationalID)
+        XCTAssertEqual(card.countryCode, "IND")
+        XCTAssertEqual(card.documentNumber, "ABC1234567")
+        XCTAssertEqual(card.fullName, "Vikas Deshmukh")
+        XCTAssertEqual(card.dateOfBirthString, "1990-11-09")
+        XCTAssertEqual(card.sex, "M")
+        XCTAssertEqual(card.additionalFields["EPIC"], "ABC1234567")
+    }
+
     func testUSStateIDVisualProfileAndCustomProfile() throws {
         let stateID = """
         CALIFORNIA IDENTIFICATION CARD

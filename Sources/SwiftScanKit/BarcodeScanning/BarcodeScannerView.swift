@@ -18,7 +18,7 @@ public struct BarcodeScannerView: View {
     @State private var hasTorch = false
     @State private var errorState: SwiftScanError?
     @State private var highlightedBounds: CGRect?
-    @State private var lastEmissionTimestamps: [String: Date] = [:]
+    @State private var deduplicator: ScanDeduplicator
 
     public init(
         symbologies: [Symbology] = Symbology.common,
@@ -27,6 +27,7 @@ public struct BarcodeScannerView: View {
         let resolvedConfig = BarcodeScannerConfig(symbologies: symbologies)
         self.config = resolvedConfig
         self.onDetected = onDetected
+        self._deduplicator = State(initialValue: ScanDeduplicator(interval: resolvedConfig.deduplicationInterval))
         self._session = State(initialValue: CameraSession(
             config: CameraSessionConfig(
                 position: resolvedConfig.cameraPosition,
@@ -43,6 +44,7 @@ public struct BarcodeScannerView: View {
     ) {
         self.config = config
         self.onDetected = onDetected
+        self._deduplicator = State(initialValue: ScanDeduplicator(interval: config.deduplicationInterval))
         self._session = State(initialValue: CameraSession(
             config: CameraSessionConfig(
                 position: config.cameraPosition,
@@ -132,14 +134,14 @@ public struct BarcodeScannerView: View {
 
             Spacer()
 
-            Text("Align barcode within frame")
+            Text("Align barcode within frame", bundle: .module)
                 .font(.footnote.weight(.medium))
                 .foregroundStyle(.white)
                 .padding(.horizontal, 14)
                 .padding(.vertical, 8)
                 .background(.ultraThinMaterial, in: Capsule())
                 .padding(.bottom, 28)
-                .accessibilityLabel("Align barcode within frame")
+                .accessibilityLabel(Text("Align barcode within frame", bundle: .module))
         }
     }
 
@@ -148,7 +150,7 @@ public struct BarcodeScannerView: View {
             Image(systemName: "qrcode.viewfinder")
                 .font(.system(size: 44))
                 .foregroundStyle(.secondary)
-            Text("Barcode Scanner Unavailable")
+            Text("Barcode Scanner Unavailable", bundle: .module)
                 .font(.headline)
                 .foregroundStyle(.primary)
             Text(error.localizedDescription)
@@ -156,10 +158,12 @@ public struct BarcodeScannerView: View {
                 .foregroundStyle(.secondary)
                 .multilineTextAlignment(.center)
             if case .permissionDenied = error {
-                Button("Open Settings") {
+                Button {
                     if let url = URL(string: UIApplication.openSettingsURLString) {
                         UIApplication.shared.open(url)
                     }
+                } label: {
+                    Text("Open Settings", bundle: .module)
                 }
                 .buttonStyle(.borderedProminent)
             }
@@ -190,12 +194,9 @@ public struct BarcodeScannerView: View {
 
     private func handleDetection(_ code: Barcode) {
         let dedupKey = "\(code.symbology.rawValue):\(code.payloadString ?? "")"
-        let now = Date()
-        if let previous = lastEmissionTimestamps[dedupKey],
-           now.timeIntervalSince(previous) < config.deduplicationInterval {
+        guard deduplicator.shouldEmit(key: dedupKey) else {
             return
         }
-        lastEmissionTimestamps[dedupKey] = now
         highlightedBounds = code.bounds
 
         if config.enablesHaptics {

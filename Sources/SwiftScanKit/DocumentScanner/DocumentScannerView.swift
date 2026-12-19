@@ -54,8 +54,10 @@ public struct DocumentScannerView: View {
                 }
                 .ignoresSafeArea()
             } else {
-                ProgressView("Preparing document scanner…")
-                    .accessibilityLabel("Preparing document scanner")
+                ProgressView {
+                    Text("Preparing document scanner…", bundle: .module)
+                }
+                .accessibilityLabel("Preparing document scanner")
             }
         }
         .task {
@@ -81,15 +83,17 @@ public struct DocumentScannerView: View {
             Image(systemName: "doc.viewfinder")
                 .font(.system(size: 44))
                 .foregroundStyle(.secondary)
-            Text("Document Scanner Unavailable")
+            Text("Document Scanner Unavailable", bundle: .module)
                 .font(.headline)
-            Text("VNDocumentCameraViewController requires a physical iOS device with a camera.")
+            Text("VNDocumentCameraViewController requires a physical iOS device with a camera.", bundle: .module)
                 .font(.subheadline)
                 .foregroundStyle(.secondary)
                 .multilineTextAlignment(.center)
-            Button("Close") {
+            Button {
                 onCompletion(.failure(.unsupportedFeature(device: UIDevice.current.model)))
                 dismiss()
+            } label: {
+                Text("Close", bundle: .module)
             }
             .buttonStyle(.borderedProminent)
         }
@@ -102,21 +106,25 @@ public struct DocumentScannerView: View {
             Image(systemName: "camera.fill")
                 .font(.system(size: 44))
                 .foregroundStyle(.secondary)
-            Text("Camera Access Required")
+            Text("Camera Access Required", bundle: .module)
                 .font(.headline)
             Text(error.localizedDescription)
                 .font(.subheadline)
                 .foregroundStyle(.secondary)
                 .multilineTextAlignment(.center)
             HStack(spacing: 12) {
-                Button("Open Settings") {
+                Button {
                     if let url = URL(string: UIApplication.openSettingsURLString) {
                         UIApplication.shared.open(url)
                     }
+                } label: {
+                    Text("Open Settings", bundle: .module)
                 }
                 .buttonStyle(.borderedProminent)
-                Button("Cancel") {
+                Button {
                     dismiss()
+                } label: {
+                    Text("Cancel", bundle: .module)
                 }
                 .buttonStyle(.bordered)
             }

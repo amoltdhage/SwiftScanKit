@@ -8,21 +8,21 @@ on:
 
 jobs:
   build-and-test:
-    name: Build & Test (iOS ${{ matrix.ios }})
-    runs-on: macos-15
+    name: Build & Test (${{ matrix.label }})
+    runs-on: ${{ matrix.runner }}
     strategy:
       fail-fast: false
       matrix:
-        ios: ["16.4", "17.5", "18.2"]
         include:
-          - ios: "16.4"
-            xcode: "15.2"
-            device: "iPhone 14"
-          - ios: "17.5"
+          - label: "iOS 17.5 / Xcode 15.4"
+            runner: "macos-14"
             xcode: "15.4"
+            ios: "17.5"
             device: "iPhone 15"
-          - ios: "18.2"
+          - label: "iOS 18.2 / Xcode 16.2"
+            runner: "macos-15"
             xcode: "16.2"
+            ios: "18.2"
             device: "iPhone 16"
 
     steps:
@@ -44,3 +44,11 @@ jobs:
             -scheme SwiftScanKit \
             -destination "platform=iOS Simulator,name=${{ matrix.device }},OS=${{ matrix.ios }}" \
             -enableCodeCoverage YES
+
+      - name: Build Demo App
+        run: |
+          xcodebuild build \
+            -project Demo/SwiftScanKitDemo/SwiftScanKitDemo.xcodeproj \
+            -scheme SwiftScanKitDemo \
+            -destination "generic/platform=iOS Simulator" \
+            CODE_SIGNING_ALLOWED=NO

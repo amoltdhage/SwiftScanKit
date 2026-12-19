@@ -18,7 +18,8 @@ let package = Package(
         .target(
             name: "SwiftScanKit",
             resources: [
-                .copy("PrivacyInfo.xcprivacy")
+                .copy("PrivacyInfo.xcprivacy"),
+                .process("Resources")
             ],
             swiftSettings: [
                 .enableUpcomingFeature("StrictConcurrency")

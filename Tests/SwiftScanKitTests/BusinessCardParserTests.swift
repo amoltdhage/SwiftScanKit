@@ -290,6 +290,19 @@ final class BusinessCardParserTests: XCTestCase {
         XCTAssertEqual(card.phones, ["1234567890"])
     }
 
+    func testInlineNameAndTitleSeparation() throws {
+        let text = """
+        Amol Dhage | Senior iOS Engineer
+        SwiftScan Labs Inc.
+        amol@swiftscan.dev
+        +1 415-555-0190
+        """
+        let card = try BusinessCardParser.parse(text: text)
+        XCTAssertEqual(card.name, "Amol Dhage")
+        XCTAssertEqual(card.title, "Senior iOS Engineer")
+        XCTAssertEqual(card.company, "SwiftScan Labs Inc.")
+    }
+
     func testBusinessCardParseLatencyWithinBudget() throws {
         let text = """
         Amol Dhage

@@ -36,9 +36,14 @@ public struct IndiaIDProfile: IDProfile, Sendable {
             return buildDrivingLicence(dlNumber: dl, lines: lines, rawText: recognizedText.text)
         }
 
+        // Route 4: Indian Voter ID (EPIC)
+        if let epic = extractVoterEPIC(from: lines, fullTextUpper: upper) {
+            return buildVoterID(epic: epic, lines: lines, rawText: recognizedText.text)
+        }
+
         throw SwiftScanError.parsingFailed(
             feature: "IDCardParser",
-            reason: "Could not identify a valid PAN, Aadhaar, or Indian Driving Licence number."
+            reason: "Could not identify a valid PAN, Aadhaar, Driving Licence, or Voter ID number."
         )
     }
 
@@ -245,6 +250,46 @@ public struct IndiaIDProfile: IDProfile, Sendable {
             documentNumber: dlNumber,
             issuingAuthority: "Transport Department, India",
             confidence: name != nil ? 0.86 : 0.76,
+            rawPayload: rawText
+        )
+    }
+
+    // MARK: - Voter ID (EPIC)
+
+    private func extractVoterEPIC(from lines: [String], fullTextUpper: String) -> String? {
+        let hasVoterContext = fullTextUpper.contains("ELECTION COMMISSION")
+            || fullTextUpper.contains("ELECTOR")
+            || fullTextUpper.contains("VOTER")
+            || fullTextUpper.contains("EPIC")
+        guard hasVoterContext else { return nil }
+
+        let pattern = #"\b([A-Z]{3}\d{7})\b"#
+        for line in lines {
+            if let match = ProfileParsingHelpers.firstCapture(in: line.uppercased(), pattern: pattern) {
+                return match
+            }
+        }
+        return nil
+    }
+
+    private func buildVoterID(epic: String, lines: [String], rawText: String) -> IDCard {
+        let dobStr = extractDOB(from: lines)
+        let dobDate = dobStr.flatMap { ProfileParsingHelpers.parseFlexibleDate($0) }
+        let sex = extractIndianGender(from: lines)
+        let name = extractLabeledName(from: lines) ?? extractAadhaarName(from: lines)
+
+        return IDCard(
+            documentType: .nationalID,
+            source: .visualOCR,
+            countryCode: "IND",
+            fullName: name,
+            dateOfBirth: dobDate,
+            dateOfBirthString: dobDate.map(ProfileParsingHelpers.formatISO) ?? dobStr,
+            documentNumber: epic,
+            issuingAuthority: "Election Commission of India",
+            sex: sex,
+            confidence: name != nil ? 0.88 : 0.78,
+            additionalFields: ["EPIC": epic],
             rawPayload: rawText
         )
     }
